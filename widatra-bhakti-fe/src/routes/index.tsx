@@ -409,7 +409,8 @@ function HomePage() {
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  to="/management"
+                  to="/about"
+                  hash="management"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-black/10 dark:border-white/20 text-[11px] font-bold uppercase tracking-[0.18em] hover:border-primary hover:text-primary transition-all"
                 >
                   {t("home.intro.ctaLeadership")}

@@ -1,41 +1,28 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
 import { SubNavbar } from "@/components/sub-navbar";
+import { ManagementStructureSection } from "@/components/about/management-structure-section";
 import { useLanguage } from "@/hooks/use-language";
 import {
   Award,
   ShieldCheck,
   Sparkles,
   ArrowRight,
-  CheckCircle2,
-  Building2,
   FlaskConical,
   Activity,
-  HeartHandshake,
-  Quote,
   Layers,
   Check,
-  User,
 } from "lucide-react";
 import heroImg from "@/assets/factory.png";
 import scientistImg from "@/assets/scientist.jpg";
 import productionImg from "@/assets/production-line.jpg";
 import aerialImg from "@/assets/factory-aerial.jpg";
-import teamImg from "@/assets/team.jpg";
 import officeImg from "@/assets/office-building.jpg";
 import cleanroomImg from "@/assets/hero-cleanroom.jpg";
-import darkFactoryImg from "@/assets/dark-factory.jpg";
-import suhariCutout from "@/assets/management/suhari_mukti_cutout.png";
 import { useCompanyProfile } from "@/hooks/use-company-profile";
 import { resolveMediaUrl } from "@/lib/media-store";
 import { MediaImage } from "@/components/media/media-image";
-import {
-  ALL_MANAGEMENT_LEADERS,
-  BOARD_OF_COMMISSIONERS,
-  BOARD_OF_DIRECTORS,
-  PRESIDENT_DIRECTOR_MESSAGE,
-} from "@/lib/management-data";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export const Route = createFileRoute("/about")({
@@ -58,23 +45,6 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const SECTION_IDS = [
-  "profile",
-  "management",
-  "vision-mission",
-  "values",
-  "video",
-  "certifications",
-] as const;
-const SECTION_KEYS = [
-  "profile",
-  "management",
-  "visionMission",
-  "values",
-  "video",
-  "certifications",
-] as const;
-
 const PROFILE_STATS = [0, 1, 2] as const;
 const MISSION_ITEMS = [0, 1, 2, 3, 4] as const;
 const VALUE_ITEMS = [0, 1, 2, 3] as const;
@@ -85,7 +55,21 @@ function AboutPage() {
   const { t, language } = useLanguage();
   const isId = language === "id";
   const { profile } = useCompanyProfile();
+  const { hash } = useLocation();
   const [activeValueIdx, setActiveValueIdx] = useState<number>(0);
+
+  // Ensure smooth scroll to hash anchors when navigating from navbar/footer (including same-page hash changes)
+  useEffect(() => {
+    if (!hash) return;
+    const targetId = hash.replace(/^#/, "");
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const raf = window.requestAnimationFrame(() => {
+      const y = el.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [hash]);
 
   // Distinct imagery per section to eliminate repetitive visuals
   const heroSrc = resolveMediaUrl(profile.heroImage) || heroImg;
@@ -108,7 +92,7 @@ function AboutPage() {
           CHAPTER 01: COMPANY PROFILE & HERITAGE
           Foundational story from 1986 to Otsuka Group integration
       ================================================================= */}
-      <section id="profile" className="py-16 sm:py-24 bg-surface scroll-mt-32">
+      <section id="profile" className="py-16 sm:py-24 bg-white dark:bg-card scroll-mt-28">
         <div className="max-w-[1240px] 2xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <ScrollReveal animation="fade-up" className="mb-10 sm:mb-12">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-tint dark:bg-white/[0.06] text-primary text-[10px] font-bold uppercase tracking-[0.22em] mb-4">
@@ -205,135 +189,11 @@ function AboutPage() {
       </section>
 
       {/* =================================================================
-          CHAPTER 02: LEADERSHIP & EXECUTIVE COMMITMENT
-          Featuring Message from President Director & All 5 Board Members
+          CHAPTER 02: LEADERSHIP, BOARD STRUCTURE & GOVERNANCE
+          Message from President Director, Board of Commissioners (2-col),
+          Board of Directors (3-col), and Corporate Governance — all in-page
       ================================================================= */}
-      <section id="management" className="py-16 sm:py-24 bg-surface scroll-mt-32 border-t border-black/[0.04] dark:border-white/[0.04]">
-        <div className="max-w-[1240px] 2xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <ScrollReveal animation="fade-up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-tint dark:bg-white/[0.06] text-primary text-[10px] font-bold uppercase tracking-[0.22em] mb-4">
-                {t("about.management.eyebrow")}
-              </span>
-              <h2 className="text-[28px] sm:text-[36px] lg:text-[44px] font-semibold leading-[1.12] tracking-[-0.025em]">
-                {t("about.management.titlePrefix")}{" "}
-                <span className="font-serif-italic font-normal text-primary">
-                  {t("about.management.titleHighlight")}
-                </span>
-              </h2>
-            </div>
-            <Link
-              to="/management"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-card border border-black/[0.08] dark:border-white/[0.1] text-xs font-bold text-primary shadow-sm hover:bg-primary hover:text-white transition-all self-start md:self-auto"
-            >
-              <span>{t("about.management.cta")}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </ScrollReveal>
-
-          {/* President Director Highlight Banner — Reference Editorial Layout with Cutout & Geometric Arch */}
-          <ScrollReveal animation="fade-up" className="mb-12">
-            <div className="bg-white dark:bg-card rounded-[32px] sm:rounded-[36px] p-6 sm:p-10 lg:p-12 border-2 border-black/[0.06] dark:border-white/[0.08] shadow-[0_12px_44px_-16px_rgba(9,42,125,0.08)] overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Left Column: Artistic Geometric Frame + Transparent Cutout */}
-                <div className="lg:col-span-5 flex items-center justify-center">
-                  <div className="relative flex items-end justify-center w-full max-w-[380px] min-h-[380px] sm:min-h-[430px] pt-8">
-                    {/* Dashed circular contour behind head */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 sm:w-72 sm:h-72 rounded-full border-2 border-dashed border-primary/25 dark:border-white/20 pointer-events-none" />
-
-                    {/* Brand theme geometric pill backdrop extending to the right behind torso */}
-                    <div className="absolute bottom-2 left-4 sm:left-6 -right-2 sm:-right-4 h-44 sm:h-52 bg-gradient-to-r from-primary via-brand-deep to-[#0284c7] rounded-r-[110px] rounded-l-2xl shadow-xl shadow-primary/20" />
-
-                    {/* High-res transparent cutout of Pak Suhari Mukti */}
-                    <img
-                      src={suhariCutout}
-                      alt={PRESIDENT_DIRECTOR_MESSAGE.name}
-                      className="relative z-10 w-full max-w-[280px] sm:max-w-[310px] h-auto object-contain drop-shadow-[0_18px_32px_rgba(0,0,0,0.25)] hover:scale-[1.02] transition-transform duration-500"
-                    />
-                  </div>
-                </div>
-
-                {/* Right Column: Editorial Speech & Signoff */}
-                <div className="lg:col-span-7 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-tint dark:bg-white/[0.06] text-primary text-[11px] font-bold uppercase tracking-[0.2em] mb-4 self-start">
-                    <User className="w-3.5 h-3.5" />
-                    <span>{isId ? "Sambutan" : "Welcome Address"}</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-corporate-black dark:text-foreground leading-tight">
-                    {isId ? "Presiden Direktur" : "President Director"}
-                  </h3>
-                  <div className="text-xl sm:text-2xl lg:text-[26px] font-bold text-primary dark:text-blue-400 mb-6">
-                    PT Widatra Bhakti
-                  </div>
-
-                  <div className="space-y-4 text-sm sm:text-base text-corporate-black/85 dark:text-foreground/85 leading-relaxed font-normal">
-                    <p>
-                      {isId ? PRESIDENT_DIRECTOR_MESSAGE.paragraphs[0] : PRESIDENT_DIRECTOR_MESSAGE.paragraphsEn[0]}
-                    </p>
-                    <p>
-                      {isId ? PRESIDENT_DIRECTOR_MESSAGE.paragraphs[1] : PRESIDENT_DIRECTOR_MESSAGE.paragraphsEn[1]}
-                    </p>
-                    <p>
-                      {isId ? PRESIDENT_DIRECTOR_MESSAGE.paragraphs[2] : PRESIDENT_DIRECTOR_MESSAGE.paragraphsEn[2]}
-                    </p>
-                  </div>
-
-                  <div className="mt-8 pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between">
-                    <div>
-                      <div className="text-base sm:text-lg font-bold text-corporate-black dark:text-foreground">
-                        — {PRESIDENT_DIRECTOR_MESSAGE.name}
-                      </div>
-                      <div className="text-xs text-corporate-gray mt-0.5">
-                        {isId ? "Presiden Direktur PT Widatra Bhakti (Otsuka Group)" : "President Director of PT Widatra Bhakti (Otsuka Group)"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* All 5 Leaders in Clean Balanced Grid */}
-          <div>
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-corporate-gray mb-4">
-              {isId ? "Dewan Komisaris & Dewan Direksi" : "Board of Commissioners & Directors"}
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 items-stretch">
-              {ALL_MANAGEMENT_LEADERS.map((leader, idx) => (
-                <ScrollReveal key={leader.id} animation="fade-up" delay={idx * 70} className="h-full">
-                  <article
-                    className="group bg-white dark:bg-card border-2 border-black/[0.06] dark:border-white/[0.08] rounded-[20px] overflow-hidden shadow-sm hover:shadow-[0_16px_36px_-12px_rgba(9,42,125,0.18)] hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full"
-                  >
-                    <div className="overflow-hidden aspect-[4/4.5] relative bg-slate-100 dark:bg-slate-800 shrink-0">
-                      <img
-                        src={leader.photo}
-                        alt={leader.name}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute top-2.5 left-2.5">
-                        <span className="px-2 py-0.5 rounded-full bg-corporate-black/70 backdrop-blur-md text-white text-[9px] font-semibold uppercase tracking-wider">
-                          {leader.category === "komisaris" ? (isId ? "Komisaris" : "Commissioner") : (isId ? "Direksi" : "Director")}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="p-4 flex-1 flex flex-col justify-between">
-                      <div>
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-primary mb-1 min-h-[1.5rem] line-clamp-2">
-                          {isId ? leader.role : leader.roleEn}
-                        </span>
-                        <h4 className="text-sm font-semibold text-corporate-black dark:text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 min-h-[2.5rem]">
-                          {leader.name}
-                        </h4>
-                      </div>
-                    </div>
-                  </article>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <ManagementStructureSection />
 
       {/* =================================================================
           CHAPTER 03: UNIFIED PHILOSOPHY — VISION, MISSION & VALUES

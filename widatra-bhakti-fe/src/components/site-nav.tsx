@@ -14,7 +14,7 @@ const NAV = [
     to: "/about",
     children: [
       { labelKey: "nav.companyProfile", to: "/about", hash: "profile" },
-      { labelKey: "nav.management", to: "/management" },
+      { labelKey: "nav.management", to: "/about", hash: "management" },
       { labelKey: "nav.visionMission", to: "/about", hash: "vision-mission" },
       { labelKey: "nav.companyValues", to: "/about", hash: "values" },
       { labelKey: "nav.videoProfile", to: "/about", hash: "video" },
@@ -164,6 +164,14 @@ export function SiteNav() {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => setActiveDropdown(null), 140);
   };
+  const scrollToHashIfSamePage = (to: string, hash?: string) => {
+    if (!hash || pathname !== to) return;
+    const el = document.getElementById(hash);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  };
 
   return (
     <header
@@ -254,7 +262,10 @@ export function SiteNav() {
                             key={child.labelKey}
                             to={child.to}
                             hash={"hash" in child ? child.hash : undefined}
-                            onClick={() => setActiveDropdown(null)}
+                            onClick={() => {
+                              setActiveDropdown(null);
+                              scrollToHashIfSamePage(child.to, "hash" in child ? child.hash : undefined);
+                            }}
                             className="group/item flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13px] font-medium text-corporate-black/80 dark:text-white/80 hover:bg-brand-tint dark:hover:bg-white/[0.06] hover:text-primary transition-all duration-200"
                           >
                             <span className="flex items-center gap-2.5">
@@ -487,7 +498,10 @@ export function SiteNav() {
                               key={child.labelKey}
                               to={child.to}
                               hash={"hash" in child ? child.hash : undefined}
-                              onClick={handleCloseMenu}
+                              onClick={() => {
+                                handleCloseMenu();
+                                scrollToHashIfSamePage(child.to, "hash" in child ? child.hash : undefined);
+                              }}
                               className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-corporate-black/75 dark:text-white/75 hover:bg-brand-tint dark:hover:bg-white/[0.06] hover:text-primary transition-colors duration-200"
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-primary/40 flex-shrink-0" />

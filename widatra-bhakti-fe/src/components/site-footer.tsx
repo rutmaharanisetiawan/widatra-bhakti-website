@@ -131,7 +131,7 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/management" className="text-corporate-gray dark:text-gray-300 hover:text-primary transition-colors">
+                  <Link to="/about" hash="management" className="text-corporate-gray dark:text-gray-300 hover:text-primary transition-colors">
                     {isId ? "Dewan & Manajemen" : "Board & Management"}
                   </Link>
                 </li>

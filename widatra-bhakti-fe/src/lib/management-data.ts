@@ -18,6 +18,7 @@ export interface ManagementLeader {
   bio: string;
   bioEn: string;
   division?: string;
+  divisionEn?: string;
 }
 
 export const PRESIDENT_DIRECTOR_MESSAGE = {
@@ -60,6 +61,7 @@ export const BOARD_OF_COMMISSIONERS: ManagementLeader[] = [
     bio: "Memimpin pengawasan tata kelola korporasi, kepatuhan standar internasional Otsuka Pharmaceutical, dan arah strategis Dewan Komisaris.",
     bioEn: "Leads corporate governance supervision, adherence to Otsuka Pharmaceutical international standards, and strategic direction of the Board of Commissioners.",
     division: "Pengawasan Tata Kelola & Strategi",
+    divisionEn: "Corporate Governance & Strategy Oversight",
   },
   {
     id: "kimitaka-naito",
@@ -75,6 +77,7 @@ export const BOARD_OF_COMMISSIONERS: ManagementLeader[] = [
     bio: "Mengawasi pelaksanaan operasional, manajemen risiko korporasi, dan sinergi regional di kawasan Asia.",
     bioEn: "Oversees operational execution, corporate risk management, and regional synergies across the Asian region.",
     division: "Manajemen Risiko & Pengawasan Korporasi",
+    divisionEn: "Risk Management & Corporate Oversight",
   },
 ];
 
@@ -93,6 +96,7 @@ export const BOARD_OF_DIRECTORS: ManagementLeader[] = [
     bio: "Memimpin arah strategis, kemitraan global dengan Otsuka Group, dan visi jangka panjang PT Widatra Bhakti dalam penyediaan cairan infus berkualitas tinggi.",
     bioEn: "Leads the strategic direction, global partnerships with Otsuka Group, and long-term vision of PT Widatra Bhakti in delivering premium intravenous solutions.",
     division: "Kepemimpinan Eksekutif Korporat",
+    divisionEn: "Corporate Executive Leadership",
   },
   {
     id: "betty-zubaida",
@@ -108,6 +112,7 @@ export const BOARD_OF_DIRECTORS: ManagementLeader[] = [
     bio: "Memimpin operasional manufaktur steril di fasilitas modern Pandaan Pasuruan, memastikan standar CPOB (GMP) dan closed-system filling berjalan dengan keunggulan mutu tanpa kompromi.",
     bioEn: "Leads sterile manufacturing operations at the modern Pandaan Pasuruan facility, ensuring cGMP standards and closed-system filling operate with uncompromising quality.",
     division: "Operasional Manufaktur & Mutu Pabrik Pandaan",
+    divisionEn: "Manufacturing Operations & Pandaan Plant Quality",
   },
   {
     id: "evalin-jayakusli",
@@ -123,6 +128,7 @@ export const BOARD_OF_DIRECTORS: ManagementLeader[] = [
     bio: "Memimpin manajemen keuangan korporat, akuntabilitas, sistem informasi, dan administrasi strategis PT Widatra Bhakti.",
     bioEn: "Leads corporate financial management, accountability, information systems, and strategic administration for PT Widatra Bhakti.",
     division: "Keuangan, Akuntansi & Tata Kelola Administrasi",
+    divisionEn: "Finance, Accounting & Administrative Governance",
   },
 ];
 
